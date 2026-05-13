@@ -36,20 +36,22 @@ The controller now puts the primary emphasis on:
 * 	validation flow
 * 	view navigation
 Rather than business or persistence logic.
-Architectural Improvement
-Before
+## Architectural Improvement
+### Before
 OwnerController → OwnerRepository
-After
+### After
 OwnerController → OwnerService → OwnerRepository
-Example Refactor
-Before
+### Example Refactor
+### Before
 this.owners.findById(ownerId);
 this.owners.save(owner);
-After
+### After
 ownerService.findOwnerById(ownerId);
+
 ownerService.saveOwner(owner);
 
-Impact
+## Impact
 This update makes the code easier to understand and work with, while also keeping things separate and organized. It does that without making too much changes or breaking anything that was already working.
+
 The new setup also prepares the Owner module for further enhancements including validating information, ensuring that emails are not duplicated, and additional business rules.
    
